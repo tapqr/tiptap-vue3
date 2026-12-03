@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import {
-  ElSelect, ElOption, ElPopover, ElDropdown, ElDropdownMenu, ElDropdownItem, ElMessageBox,
+  ElSelect, ElOption, ElPopover, ElDropdown, ElDropdownMenu, ElDropdownItem, ElMessageBox, ElInput, ElButton,
 } from 'element-plus'
 import type { MtvItem } from '@mtv-editor/core'
 
@@ -26,6 +26,35 @@ function insertTable(rows: number, cols: number) {
   props.item.insert(rows, cols)
   popoverVisible.value = false
   hover.value = { rows: 0, cols: 0 }
+}
+
+// 按地址插入（图片、视频）
+const url = ref('')
+const urlInvalid = ref(false)
+const urlInput = ref<InstanceType<typeof ElInput>>()
+
+function onInsertShow() {
+  void nextTick(() => urlInput.value?.focus())
+}
+
+function resetInsert() {
+  url.value = ''
+  urlInvalid.value = false
+}
+
+function insertUrl() {
+  if (props.item.type !== 'insert') return
+  if (!props.item.insert(url.value)) {
+    urlInvalid.value = true
+    return
+  }
+  popoverVisible.value = false
+}
+
+function uploadLocal() {
+  if (props.item.type !== 'insert') return
+  popoverVisible.value = false
+  props.item.upload?.()
 }
 
 async function editLink() {
@@ -135,6 +164,40 @@ async function editLink() {
   >
     <component :is="item.icon" class="mtv-icon" />
   </button>
+
+  <!-- 按地址插入：图片、视频 -->
+  <el-popover
+    v-else-if="item.type === 'insert'"
+    v-model:visible="popoverVisible"
+    trigger="click"
+    placement="bottom-start"
+    :width="320"
+    :show-arrow="false"
+    @after-enter="onInsertShow"
+    @after-leave="resetInsert"
+  >
+    <template #reference>
+      <button type="button" class="mtv-btn" :title="item.title">
+        <component :is="item.icon" class="mtv-icon" />
+      </button>
+    </template>
+    <el-input
+      ref="urlInput"
+      v-model="url"
+      size="small"
+      clearable
+      :placeholder="item.placeholder"
+      @input="urlInvalid = false"
+      @keydown.enter.prevent="insertUrl"
+    />
+    <div class="mtv-insert-tip" :class="{ 'is-error': urlInvalid }">{{ item.tip }}</div>
+    <div class="mtv-insert-actions">
+      <el-button v-if="item.upload" class="mtv-insert-upload" size="small" link type="primary" @click="uploadLocal">
+        {{ item.uploadText }}
+      </el-button>
+      <el-button size="small" type="primary" @click="insertUrl">插入</el-button>
+    </div>
+  </el-popover>
 
   <!-- 插入表格 -->
   <el-popover

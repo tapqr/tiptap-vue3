@@ -156,3 +156,9 @@
   color: var(--van-text-color-3);
   font-size: 12px;
 }
+.mtv-vant-tip.is-error {
+  color: var(--van-danger-color);
+}
+.mtv-vant-upload {
+  padding: 0 16px 12px;
+}

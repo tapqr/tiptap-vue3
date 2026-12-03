@@ -83,6 +83,11 @@
   max-width: 100%;
   height: auto;
 }
+.mtv-content video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
 .mtv-content table {
   width: 100%;
   margin: 0;

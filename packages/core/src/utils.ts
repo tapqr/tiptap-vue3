@@ -17,3 +17,11 @@ export function pickFiles(accept: string, multiple: boolean): Promise<File[]> {
 export function keepEditorFocus(e: MouseEvent): void {
   if ((e.target as HTMLElement | null)?.closest('button')) e.preventDefault()
 }
+
+/**
+ * 是否为可插入的图片 / 视频地址：http(s)://、协议相对的 //，或站内绝对路径 /。
+ * 不接受 javascript:、data: 等其他协议。
+ */
+export function isMediaUrl(url: string): boolean {
+  return /^(https?:)?\/\/[^\s/]+\S*$/i.test(url) || /^\/(?!\/)\S*$/.test(url)
+}

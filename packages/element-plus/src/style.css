@@ -162,6 +162,26 @@
   text-align: center;
 }
 
+/* 按地址插入（图片、视频） */
+.mtv-insert-tip {
+  margin-top: 6px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mtv-insert-tip.is-error {
+  color: var(--el-color-danger);
+}
+.mtv-insert-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.mtv-insert-actions .mtv-insert-upload {
+  margin-right: auto;
+}
+
 /* ---------- 气泡菜单 ---------- */
 .mtv-bubble {
   display: flex;

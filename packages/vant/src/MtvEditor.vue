@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { ActionSheet, Button, Dialog, Field, Icon, Popup, Stepper, showFailToast } from 'vant'
 import {
   EditorContent, keepEditorFocus, mtvEditorEmits, mtvEditorProps, useMtvEditor,
-  type MtvColorItem, type MtvItem, type MtvLinkItem, type MtvSelectItem, type MtvTableItem, type MtvToolbar,
+  type MtvColorItem, type MtvInsertItem, type MtvItem, type MtvLinkItem, type MtvSelectItem, type MtvTableItem, type MtvToolbar,
 } from '@mtv-editor/core'
 
 defineOptions({ name: 'MtvEditor' })
@@ -14,7 +14,7 @@ const MOBILE_TOOLBAR: MtvToolbar = [
   ['heading', 'fontSize', 'bold', 'italic', 'underline', 'strike', 'color', 'backgroundColor'],
   ['alignLeft', 'alignCenter', 'alignRight', 'indent', 'lineHeight'],
   ['bulletList', 'orderedList', 'blockquote', 'horizontalRule'],
-  ['link', 'image', 'file', 'table'],
+  ['link', 'image', 'video', 'file', 'table'],
   ['clearFormat'],
 ]
 
@@ -61,8 +61,11 @@ const selectItem = ref<MtvSelectItem | null>(null)
 const colorItem = ref<MtvColorItem | null>(null)
 const linkItem = ref<MtvLinkItem | null>(null)
 const tableItem = ref<MtvTableItem | null>(null)
-const sheet = ref<'select' | 'color' | 'link' | 'table' | null>(null)
+const insertItem = ref<MtvInsertItem | null>(null)
+const sheet = ref<'select' | 'color' | 'link' | 'table' | 'insert' | null>(null)
 const linkValue = ref('')
+const insertUrl = ref('')
+const insertInvalid = ref(false)
 const tableSize = ref({ rows: 3, cols: 3 })
 
 function onTap(item: MtvItem) {
@@ -87,6 +90,12 @@ function onTap(item: MtvItem) {
       tableSize.value = { rows: 3, cols: 3 }
       tableItem.value = item
       sheet.value = 'table'
+      break
+    case 'insert':
+      insertUrl.value = ''
+      insertInvalid.value = false
+      insertItem.value = item
+      sheet.value = 'insert'
       break
   }
 }
@@ -117,6 +126,20 @@ function confirmLink() {
 function confirmTable() {
   tableItem.value?.insert(tableSize.value.rows, tableSize.value.cols)
   sheet.value = null
+}
+
+// 地址无效时阻止对话框关闭，提示文字变为错误样式
+function beforeInsertClose(action: string) {
+  if (action !== 'confirm' || !insertItem.value) return true
+  const ok = insertItem.value.insert(insertUrl.value)
+  insertInvalid.value = !ok
+  return ok
+}
+
+function uploadLocal() {
+  const item = insertItem.value
+  sheet.value = null
+  item?.upload?.()
 }
 
 function onShowChange(show: boolean) {
@@ -240,6 +263,31 @@ const isDisabled = (item: MtvItem) => (item.type === 'button' ? item.isDisabled(
     >
       <Field v-model="linkValue" placeholder="https://" clearable class="mtv-vant-field" />
       <div class="mtv-vant-tip">留空则移除链接</div>
+    </Dialog>
+
+    <!-- 按地址插入：图片、视频 -->
+    <Dialog
+      :show="sheet === 'insert'"
+      :title="insertItem?.title"
+      show-cancel-button
+      confirm-button-text="插入"
+      teleport="body"
+      :before-close="beforeInsertClose"
+      @update:show="onShowChange"
+    >
+      <Field
+        v-model="insertUrl"
+        :placeholder="insertItem?.placeholder"
+        clearable
+        class="mtv-vant-field"
+        @update:model-value="insertInvalid = false"
+      />
+      <div class="mtv-vant-tip" :class="{ 'is-error': insertInvalid }">{{ insertItem?.tip }}</div>
+      <div v-if="insertItem?.upload" class="mtv-vant-upload">
+        <Button size="small" plain type="primary" icon="photograph" @click="uploadLocal">
+          {{ insertItem.uploadText }}
+        </Button>
+      </div>
     </Dialog>
 
     <!-- 插入表格 -->

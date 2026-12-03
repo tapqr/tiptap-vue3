@@ -51,7 +51,7 @@ export const DEFAULT_TOOLBAR: MtvToolbar = [
   ['bold', 'italic', 'underline', 'strike', 'color', 'backgroundColor'],
   ['alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'indent', 'lineHeight'],
   ['bulletList', 'orderedList', 'blockquote', 'horizontalRule'],
-  ['link', 'image', 'file', 'table'],
+  ['link', 'image', 'video', 'file', 'table'],
   ['fullscreen'],
 ]
 
