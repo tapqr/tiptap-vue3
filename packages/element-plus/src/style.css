@@ -1,0 +1,204 @@
+@import '@mtv-editor/core/style.css';
+
+/* 主题：映射到 Element Plus 的 CSS 变量，随宿主项目主题变化 */
+.mtv-el {
+  --mtv-color-primary: var(--el-color-primary);
+  --mtv-color-primary-light: var(--el-color-primary-light-9);
+  --mtv-color-text: var(--el-text-color-primary);
+  --mtv-color-text-secondary: var(--el-text-color-regular);
+  --mtv-color-placeholder: var(--el-text-color-placeholder);
+  --mtv-color-border: var(--el-border-color);
+  --mtv-color-fill: var(--el-fill-color-light);
+  --mtv-table-border: var(--el-border-color-darker);
+
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--el-border-color);
+  border-radius: var(--el-border-radius-base, 4px);
+  background: var(--el-bg-color);
+  color: var(--el-text-color-primary);
+}
+.mtv-el.is-readonly {
+  border-color: transparent;
+}
+.mtv-el.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  border-radius: 0;
+}
+.mtv-el.is-fullscreen .mtv-body {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------- 工具栏 ---------- */
+.mtv-el .mtv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--el-border-color);
+}
+.mtv-el .mtv-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-right: 1px solid var(--el-border-color-lighter);
+}
+.mtv-el .mtv-toolbar-group:last-child {
+  margin-left: auto;
+  border-right: none;
+}
+
+.mtv-el .mtv-btn,
+.mtv-bubble .mtv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--el-text-color-regular);
+  font-size: 12px;
+  cursor: pointer;
+}
+.mtv-el .mtv-btn:hover:not(:disabled),
+.mtv-bubble .mtv-btn:hover:not(:disabled) {
+  background: var(--el-fill-color-light);
+}
+.mtv-el .mtv-btn.is-active,
+.mtv-bubble .mtv-btn.is-active {
+  background: var(--el-color-primary-light-9);
+  color: var(--el-color-primary);
+}
+.mtv-el .mtv-btn:disabled,
+.mtv-bubble .mtv-btn:disabled {
+  color: var(--el-text-color-disabled);
+  cursor: not-allowed;
+}
+.mtv-icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+.mtv-el .mtv-select .el-select__wrapper {
+  box-shadow: none;
+}
+.mtv-el .mtv-select .el-select__wrapper:hover {
+  background: var(--el-fill-color-light);
+}
+.mtv-dropdown-current {
+  color: var(--el-color-primary) !important;
+  font-weight: 600;
+}
+
+/* 颜色按钮与面板 */
+.mtv-el .mtv-btn-color {
+  flex-direction: column;
+}
+.mtv-color-bar {
+  width: 16px;
+  height: 3px;
+  margin-top: 1px;
+  border: 1px solid var(--el-border-color);
+  box-sizing: border-box;
+}
+.mtv-color-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 20px);
+  gap: 4px;
+}
+.mtv-color-cell {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--el-border-color);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.mtv-color-cell:hover {
+  transform: scale(1.15);
+}
+.mtv-color-clear {
+  width: 100%;
+  margin-top: 8px;
+  padding: 4px 0;
+  border: 1px solid var(--el-border-color);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--el-text-color-regular);
+  cursor: pointer;
+}
+.mtv-color-clear:hover {
+  background: var(--el-fill-color-light);
+}
+
+/* 表格网格 */
+.mtv-table-grid-row {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 3px;
+}
+.mtv-table-grid-cell {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--el-border-color);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.mtv-table-grid-cell.is-active {
+  border-color: var(--el-color-primary);
+  background: var(--el-color-primary-light-9);
+}
+.mtv-table-grid-tip {
+  margin-top: 4px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---------- 气泡菜单 ---------- */
+.mtv-bubble {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--el-border-color-light);
+  border-radius: 6px;
+  background: var(--el-bg-color-overlay);
+  box-shadow: var(--el-box-shadow-light);
+}
+
+/* ---------- 编辑区与底栏 ---------- */
+.mtv-el .mtv-body {
+  overflow-y: auto;
+}
+.mtv-el .mtv-body > div {
+  height: 100%;
+}
+.mtv-el .mtv-content.ProseMirror {
+  min-height: 100%;
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+.mtv-el.is-readonly .mtv-content.ProseMirror {
+  padding: 0;
+}
+.mtv-el .mtv-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 2px 10px;
+  border-top: 1px solid var(--el-border-color-lighter);
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+.mtv-el .mtv-uploading {
+  margin-right: auto;
+  color: var(--el-color-primary);
+}

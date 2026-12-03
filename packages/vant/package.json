@@ -1,0 +1,47 @@
+{
+  "name": "@mtv-editor/vant",
+  "version": "0.1.0",
+  "description": "mtv-editor 的 Vant 适配层：移动端富文本编辑器组件",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "tiptap",
+    "vue3",
+    "vant",
+    "mobile",
+    "rich-text-editor",
+    "wysiwyg"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "vant": "^4.0.0"
+  },
+  "dependencies": {
+    "@mtv-editor/core": "workspace:*"
+  },
+  "devDependencies": {
+    "vant": "^4.10.2",
+    "vue": "^3.5.46"
+  }
+}

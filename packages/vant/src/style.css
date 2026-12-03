@@ -1,0 +1,158 @@
+@import '@mtv-editor/core/style.css';
+
+/* 主题：映射到 Vant 的 CSS 变量 */
+.mtv-vant {
+  --mtv-color-primary: var(--van-primary-color);
+  --mtv-color-primary-light: color-mix(in srgb, var(--van-primary-color) 12%, transparent);
+  --mtv-color-text: var(--van-text-color);
+  --mtv-color-text-secondary: var(--van-text-color-2);
+  --mtv-color-placeholder: var(--van-text-color-3);
+  --mtv-color-border: var(--van-border-color);
+  --mtv-color-fill: var(--van-background);
+  --mtv-table-border: var(--van-gray-5);
+  /* 16px 以下的输入区在 iOS 上聚焦会触发页面缩放 */
+  --mtv-font-size: 16px;
+
+  background: var(--van-background-2);
+  color: var(--van-text-color);
+}
+
+/* ---------- 工具栏：吸顶、横向滚动 ---------- */
+.mtv-vant .mtv-toolbar {
+  position: sticky;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--van-border-color);
+  background: var(--van-background-2);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.mtv-vant .mtv-toolbar::-webkit-scrollbar {
+  display: none;
+}
+.mtv-vant .mtv-sep {
+  flex: none;
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--van-border-color);
+}
+.mtv-vant .mtv-btn {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--van-text-color);
+  font-size: 13px;
+  -webkit-tap-highlight-color: transparent;
+}
+.mtv-vant .mtv-btn:active:not(:disabled) {
+  background: var(--van-active-color);
+}
+.mtv-vant .mtv-btn.is-active {
+  background: var(--mtv-color-primary-light);
+  color: var(--van-primary-color);
+}
+.mtv-vant .mtv-btn:disabled {
+  color: var(--van-text-color-3);
+}
+.mtv-vant .mtv-btn.is-select,
+.mtv-vant .mtv-btn-back {
+  flex-direction: row;
+  gap: 2px;
+  white-space: nowrap;
+}
+.mtv-vant .mtv-btn-back {
+  color: var(--van-primary-color);
+}
+.mtv-vant .mtv-caret {
+  font-size: 10px;
+  color: var(--van-text-color-3);
+}
+.mtv-vant .mtv-icon {
+  width: 18px;
+  height: 18px;
+}
+.mtv-vant .mtv-color-bar {
+  width: 16px;
+  height: 3px;
+  margin-top: 1px;
+  border: 1px solid var(--van-border-color);
+  box-sizing: border-box;
+}
+
+.mtv-vant .mtv-uploading {
+  padding: 4px 12px;
+  background: var(--mtv-color-primary-light);
+  color: var(--van-primary-color);
+  font-size: 12px;
+}
+
+/* ---------- 编辑区 ---------- */
+.mtv-vant .mtv-body {
+  display: flex;
+}
+.mtv-vant .mtv-body > .mtv-content.ProseMirror {
+  flex: 1;
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+.mtv-vant.is-readonly .mtv-body > .mtv-content.ProseMirror {
+  padding: 0;
+}
+
+/* ---------- 弹层内容（teleport 到 body，不能嵌套在 .mtv-vant 下） ---------- */
+.mtv-vant-sheet {
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.mtv-vant-sheet-title {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+.mtv-vant-colors {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.mtv-vant-color {
+  aspect-ratio: 1;
+  border: 1px solid var(--van-border-color);
+  border-radius: 6px;
+}
+.mtv-vant-color.is-current {
+  outline: 2px solid var(--van-primary-color);
+  outline-offset: 2px;
+}
+.mtv-vant-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.mtv-vant-field {
+  margin: 8px 16px 0;
+  width: auto;
+  border: 1px solid var(--van-border-color);
+  border-radius: 6px;
+}
+.mtv-vant-tip {
+  padding: 6px 16px 12px;
+  color: var(--van-text-color-3);
+  font-size: 12px;
+}

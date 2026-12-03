@@ -1,0 +1,21 @@
+{
+  "name": "mtv-editor-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "playground"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w playground",
+    "build": "npm run build -w @mtv-editor/core && npm run build -w @mtv-editor/element-plus && npm run build -w @mtv-editor/vant",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@vitejs/plugin-vue": "^6",
+    "typescript": "~5.9",
+    "vite": "^8",
+    "vue-tsc": "^3.3.14"
+  }
+}

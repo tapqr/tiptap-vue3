@@ -1,0 +1,17 @@
+{
+  "name": "playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@mtv-editor/core": "workspace:*",
+    "@mtv-editor/element-plus": "workspace:*",
+    "@mtv-editor/vant": "workspace:*",
+    "element-plus": "^2.14.9",
+    "vant": "^4.10.2",
+    "vue": "^3.5.46"
+  }
+}

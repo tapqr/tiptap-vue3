@@ -1,0 +1,122 @@
+/*
+ * 正文内容样式。编辑器内的编辑区自带 .mtv-content；
+ * 在编辑器外展示 HTML（详情页、打印）时，给容器加 class="mtv-content" 即可得到一致效果。
+ *
+ * 主题变量（均可在 :root 或任意外层容器上覆盖）：
+ *   --mtv-color-primary         主色（链接、变量标签、选中描边）
+ *   --mtv-color-primary-light   主色浅底
+ *   --mtv-color-text            正文颜色
+ *   --mtv-color-text-secondary  次要文字（引用）
+ *   --mtv-color-placeholder     占位文字
+ *   --mtv-color-border          分割线、引用边框
+ *   --mtv-color-fill            引用底色、表头底色
+ *   --mtv-table-border          表格边框
+ *   --mtv-font-size             正文字号
+ *   --mtv-line-height           正文行高
+ */
+
+.mtv-content {
+  color: var(--mtv-color-text, #303133);
+  font-size: var(--mtv-font-size, 14px);
+  line-height: var(--mtv-line-height, 1.6);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.mtv-content > * + * {
+  margin-top: 0.5em;
+}
+.mtv-content p {
+  margin: 0;
+}
+.mtv-content h1,
+.mtv-content h2,
+.mtv-content h3,
+.mtv-content h4 {
+  margin: 0.8em 0 0.4em;
+  line-height: 1.4;
+}
+.mtv-content h1 { font-size: 2em; }
+.mtv-content h2 { font-size: 1.5em; }
+.mtv-content h3 { font-size: 1.25em; }
+.mtv-content h4 { font-size: 1.1em; }
+.mtv-content > :first-child {
+  margin-top: 0;
+}
+.mtv-content ul,
+.mtv-content ol {
+  margin: 0;
+  padding-left: 2em;
+}
+/* 显式声明列表符号：不少 UI 库（如 Vant）的全局样式会把 list-style 清掉 */
+.mtv-content ul {
+  list-style: disc;
+}
+.mtv-content ul ul {
+  list-style: circle;
+}
+.mtv-content ol {
+  list-style: decimal;
+}
+.mtv-content li {
+  display: list-item;
+}
+.mtv-content li > p {
+  margin: 0;
+}
+.mtv-content blockquote {
+  margin: 0;
+  padding: 4px 12px;
+  border-left: 4px solid var(--mtv-color-border, #dcdfe6);
+  background: var(--mtv-color-fill, #f5f7fa);
+  color: var(--mtv-color-text-secondary, #606266);
+}
+.mtv-content hr {
+  margin: 12px 0;
+  border: none;
+  border-top: 1px solid var(--mtv-color-border, #dcdfe6);
+}
+.mtv-content a {
+  color: var(--mtv-color-primary, #409eff);
+  text-decoration: underline;
+}
+.mtv-content img {
+  max-width: 100%;
+  height: auto;
+}
+.mtv-content table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.mtv-content th,
+.mtv-content td {
+  position: relative;
+  min-width: 60px;
+  padding: 6px 8px;
+  border: 1px solid var(--mtv-table-border, #c0c4cc);
+  vertical-align: top;
+  box-sizing: border-box;
+}
+.mtv-content th {
+  background: var(--mtv-color-fill, #f5f7fa);
+  font-weight: 600;
+  text-align: left;
+}
+.mtv-content :is(th, td) > p {
+  margin: 0;
+}
+
+/* 模板变量 */
+.mtv-content .mtv-variable {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid var(--mtv-color-primary, #409eff);
+  border-radius: 3px;
+  background: var(--mtv-color-primary-light, #ecf5ff);
+  color: var(--mtv-color-primary, #409eff);
+  font-size: 0.9em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
