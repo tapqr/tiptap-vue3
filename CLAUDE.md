@@ -72,7 +72,8 @@ npm run build -w @mtv-editor/core   # 单独构建某个包
 输出的 HTML 要能脱离编辑器显示，也要能读入其他编辑器产生的旧内容，所以自定义属性尽量读写内联 `style`：
 
 - `extensions/paragraph-format.ts`：首行缩进和行高是段落、标题上的全局属性，写在 `<p style>` 上，而不是 textStyle 的 span。
-- `extensions/image.ts`：宽度输出为 `style="width"`，支持 px 和百分比。高度不输出，始终等比。对齐属性 `align` 同时输出 `data-align` 和内联样式。NodeView 补了移动端点按图片时的节点选区。
+- `extensions/image.ts`：图片是**行内节点**，可与文字同行；`align` 为居中、居右时单独占一行，同时输出 `data-align` 和 `display: block` 内联样式，NodeView 容器也相应切换 `flex` / `inline-flex`。宽度输出为 `style="width"`，支持 px 和百分比；行内时百分比要设在容器上，单独占一行时设在包裹层上。高度不输出，始终等比。NodeView 补了移动端点按图片时的节点选区。
+  - 修改图片属性**不要用 `updateAttributes`**：它走 `setNodeMarkup`，对叶子节点是整体替换，行内图片的 `NodeSelection` 会退化成文字光标，图片菜单随之消失。要用 `setImageAttrs`（内部用 `tr.setNodeAttribute`）。官方缩放提交 `onCommit` 也因此被替换。
 - `extensions/video.ts`：视频是块级原子节点，输出 `<video src controls>`，读入时兼容 `<video><source src></video>`；没有地址的 `<video>` 会被丢弃。
 - `extensions/variable.ts`：模板变量是行内原子节点，存储为 `<span data-variable="key">label</span>`。
 - `extensions/file-drop-paste.ts`：粘贴或拖入的图片交给 `uploadImage` 上传，不会以 base64 写进正文。

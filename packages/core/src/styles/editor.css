@@ -19,8 +19,11 @@
   outline: 2px solid var(--mtv-color-primary, #409eff);
 }
 
-/* 图片：官方 resize 的拖拽手柄 */
+/* 图片：官方 resize 的容器与拖拽手柄。默认行内，可与文字同行；居中、居右时单独占一行（.is-block） */
 .mtv-content [data-resize-container] {
+  max-width: 100%;
+}
+.mtv-content [data-resize-container].is-block {
   margin: 4px 0;
 }
 .mtv-content [data-resize-wrapper] {
