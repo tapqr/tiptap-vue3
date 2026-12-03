@@ -15,7 +15,7 @@ UI 适配层只负责渲染，桌面端用 Element Plus、移动端用 Vant，�
 | --- | --- |
 | 文字 | 加粗、斜体、下划线、删除线、文字颜色、背景色、字体、字号（内置 px 与中文字号两套预设）、清除格式 |
 | 段落 | 正文 / 标题 1～4、左中右 / 两端对齐、首行缩进、段落行高、有序 / 无序列表、引用、分割线 |
-| 插入 | 链接、图片（按钮 / 粘贴 / 拖入，走自定义上传）、附件（上传后插入链接）、表格 |
+| 插入 | 链接、图片（网络地址，或按钮 / 粘贴 / 拖入走自定义上传）、视频（网络地址）、附件（上传后插入链接）、表格 |
 | 图片 | 拖拽缩放，宽度 25% / 50% / 100% / 原始，左中右对齐 |
 | 表格 | 插入、拖动列宽、增删行列、合并拆分单元格、切换表头 |
 | 模板变量 | 行内原子节点，整体选中、整体删除，存为 `<span data-variable="key">`，适合邮件、通知、打印模板 |
@@ -95,7 +95,7 @@ import '@mtv-editor/vant/style.css'
 | `v-model` | `string` | `''` | HTML；编辑器为空时回传 `''`，便于必填校验 |
 | `read-only` | `boolean` | `false` | 只读：隐藏工具栏，不可编辑 |
 | `placeholder` | `string` | `请输入内容…` | |
-| `upload-image` | `(file: File) => Promise<string>` | - | 不传则不显示图片按钮，粘贴 / 拖入的图片也不处理 |
+| `upload-image` | `(file: File) => Promise<string>` | - | 不传时图片只能按网络地址插入，粘贴 / 拖入的图片也不处理 |
 | `upload-file` | `(file: File) => Promise<string \| { url, name? }>` | - | 不传则不显示附件按钮 |
 | `image-accept` / `file-accept` | `string` | 常见图片 / 不限 | 文件选择框的 accept |
 | `toolbar` | `string[][]` | 见下文 | 按组排列的工具项名称 |
@@ -135,10 +135,12 @@ import '@mtv-editor/vant/style.css'
 | 文字 | `heading` `fontFamily` `fontSize` `bold` `italic` `underline` `strike` `color` `backgroundColor` |
 | 段落 | `alignLeft` `alignCenter` `alignRight` `alignJustify` `indent` `lineHeight` |
 | 结构 | `bulletList` `orderedList` `blockquote` `horizontalRule` |
-| 插入 | `link` `image` `file` `table` |
+| 插入 | `link` `image` `video` `file` `table` |
 | 视图 | `fullscreen` |
 
 桌面端默认使用 `DEFAULT_TOOLBAR`（全部工具项）；移动端默认去掉了字体、两端对齐、全屏。图片和表格的上下文操作固定启用。
+
+图片、视频按网络地址插入时，地址需以 `http://`、`https://`、`//` 或 `/` 开头。视频存为 `<video src controls>`，需是浏览器能直接播放的文件地址（mp4、webm 等），不支持视频网站的分享页链接；读入时兼容 `<video><source src></video>` 写法。
 
 中文字号预设：
 
@@ -169,7 +171,7 @@ const customItems: MtvCustomItems = (getEditor) => ({
 // <MtvEditor :custom-items="customItems" :toolbar="[['bold', 'italic'], ['signature']]" />
 ```
 
-工具项共 5 种类型：`button`、`select`（`options` + `value()` + `set()`）、`color`、`link`、`table`，定义见 `packages/core/src/types.ts`。
+工具项共 6 种类型：`button`、`select`（`options` + `value()` + `set()`）、`color`、`link`、`table`、`insert`（按地址插入，可带本地上传），定义见 `packages/core/src/types.ts`。
 
 ## 主题
 

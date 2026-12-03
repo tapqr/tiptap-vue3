@@ -163,7 +163,7 @@ export function useMtvEditor(
       fontSizes: props.fontSizes,
       lineHeights: props.lineHeights,
       colors: props.colors,
-      pickImage: () => void pickImage(),
+      pickImage: props.uploadImage ? () => void pickImage() : undefined,
       pickFile: () => void pickFile(),
       isFullscreen: () => fullscreen.value,
       toggleFullscreen: () => {
@@ -173,11 +173,8 @@ export function useMtvEditor(
     ...(props.customItems?.(getEditor) ?? {}),
   }))
 
-  const isAvailable = (name: string) => {
-    if (name === 'image') return !!props.uploadImage
-    if (name === 'file') return !!props.uploadFile
-    return true
-  }
+  // 图片可以按地址插入，始终可用；附件只能上传
+  const isAvailable = (name: string) => name !== 'file' || !!props.uploadFile
 
   const warned = new Set<string>()
   const resolve = (names: string[]) =>

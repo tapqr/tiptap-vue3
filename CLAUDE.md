@@ -27,7 +27,7 @@ npm run build -w @mtv-editor/core   # 单独构建某个包
 
 ### 工具项是纯数据描述
 
-`core/src/items.ts` 的 `createItems()` 把每个功能描述成一个 `MtvItem`，定义在 `core/src/types.ts`。工具项分 5 种 `type`：`button`、`select`、`color`、`link`、`table`。每个工具项只提供状态函数（`isActive()`、`isDisabled()`、`value()`）和执行函数（`run()`、`set()`、`insert()`），不包含任何 UI。适配层按 `type` 分支渲染：
+`core/src/items.ts` 的 `createItems()` 把每个功能描述成一个 `MtvItem`，定义在 `core/src/types.ts`。工具项分 6 种 `type`：`button`、`select`、`color`、`link`、`table`、`insert`。每个工具项只提供状态函数（`isActive()`、`isDisabled()`、`value()`）和执行函数（`run()`、`set()`、`insert()`），不包含任何 UI。`insert` 是按网络地址插入（图片、视频），`insert(url)` 返回 `false` 表示地址无效，UI 层据此保持弹层打开并把 `tip` 显示为错误样式；有 `upload` 时还要提供本地上传入口。适配层按 `type` 分支渲染：
 
 - element-plus：`packages/element-plus/src/components/ToolbarItem.vue`
 - vant：`packages/vant/src/MtvEditor.vue` 里的 `onTap()` 和模板
@@ -38,7 +38,7 @@ npm run build -w @mtv-editor/core   # 单独构建某个包
 - **新增工具项类型**：两个适配层都要补上对应的渲染分支。
 - **图片菜单和表格菜单**（`DEFAULT_IMAGE_MENU`、`DEFAULT_TABLE_MENU`）是固定的，不能通过 props 配置。
 - **按钮禁用状态**：`button()` 的 `checkCan: true` 会用 `ed().can().chain()` 试运行命令来判断是否可用。
-- **依赖上传函数的工具项**：没传 `uploadImage` 时 `image` 被过滤掉，没传 `uploadFile` 时 `file` 被过滤掉（见 `use-mtv-editor.ts` 的 `isAvailable`）。
+- **依赖上传函数的工具项**：没传 `uploadFile` 时 `file` 被过滤掉（见 `use-mtv-editor.ts` 的 `isAvailable`）。`image` 始终可用，没传 `uploadImage` 时只是不带本地上传入口。
 
 ### `useMtvEditor()`（`core/src/use-mtv-editor.ts`）
 
@@ -73,6 +73,7 @@ npm run build -w @mtv-editor/core   # 单独构建某个包
 
 - `extensions/paragraph-format.ts`：首行缩进和行高是段落、标题上的全局属性，写在 `<p style>` 上，而不是 textStyle 的 span。
 - `extensions/image.ts`：宽度输出为 `style="width"`，支持 px 和百分比。高度不输出，始终等比。对齐属性 `align` 同时输出 `data-align` 和内联样式。NodeView 补了移动端点按图片时的节点选区。
+- `extensions/video.ts`：视频是块级原子节点，输出 `<video src controls>`，读入时兼容 `<video><source src></video>`；没有地址的 `<video>` 会被丢弃。
 - `extensions/variable.ts`：模板变量是行内原子节点，存储为 `<span data-variable="key">label</span>`。
 - `extensions/file-drop-paste.ts`：粘贴或拖入的图片交给 `uploadImage` 上传，不会以 base64 写进正文。
 

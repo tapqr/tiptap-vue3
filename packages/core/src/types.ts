@@ -74,7 +74,23 @@ export interface MtvTableItem extends MtvItemBase {
   insert: (rows: number, cols: number) => void
 }
 
-export type MtvItem = MtvButtonItem | MtvSelectItem | MtvColorItem | MtvLinkItem | MtvTableItem
+/** 按地址插入：图片、视频。UI 层提供地址输入框，有 upload 时再提供本地上传入口 */
+export interface MtvInsertItem extends MtvItemBase {
+  type: 'insert'
+  icon: Component
+  /** 输入框占位文字 */
+  placeholder: string
+  /** 输入框下方的说明；地址无效时 UI 层应以错误样式显示它 */
+  tip: string
+  /** 按地址插入；地址无效时返回 false，不插入 */
+  insert: (url: string) => boolean
+  /** 本地上传；不提供时只能输入地址 */
+  upload?: () => void
+  /** 本地上传入口的文字 */
+  uploadText?: string
+}
+
+export type MtvItem = MtvButtonItem | MtvSelectItem | MtvColorItem | MtvLinkItem | MtvTableItem | MtvInsertItem
 
 /** 工具栏配置：按组排列的工具项名称 */
 export type MtvToolbar = string[][]

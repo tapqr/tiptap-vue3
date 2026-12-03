@@ -2,13 +2,14 @@ import type { Editor, ChainedCommands } from '@tiptap/core'
 import {
   Undo2, Redo2, RemoveFormatting, Bold, Italic, Underline, Strikethrough, Baseline, Highlighter,
   TextAlignStart, TextAlignCenter, TextAlignEnd, TextAlignJustify, ListIndentIncrease, ArrowUpDown,
-  List, ListOrdered, Quote, Minus, Link, ImagePlus, Paperclip, Table, Maximize2, Minimize2, Trash2,
+  List, ListOrdered, Quote, Minus, Link, ImagePlus, Video, Paperclip, Table, Maximize2, Minimize2, Trash2,
   BetweenHorizontalStart, BetweenHorizontalEnd, BetweenVerticalStart, BetweenVerticalEnd,
   TableCellsMerge, TableCellsSplit, PanelTop,
 } from 'lucide-vue-next'
 import type { Component } from 'vue'
 import type { MtvButtonItem, MtvItem, MtvOption } from './types'
 import { DEFAULT_HEADING_LEVELS } from './defaults'
+import { isMediaUrl } from './utils'
 
 export interface ItemsContext {
   getEditor: () => Editor
@@ -16,7 +17,8 @@ export interface ItemsContext {
   fontSizes: MtvOption[]
   lineHeights: string[]
   colors: string[]
-  pickImage: () => void
+  /** 选择本地图片上传；未配置 uploadImage 时不传，图片只能按地址插入 */
+  pickImage?: () => void
   pickFile: () => void
   isFullscreen: () => boolean
   toggleFullscreen: () => void
@@ -190,7 +192,36 @@ export function createItems(ctx: ItemsContext): Record<string, MtvItem> {
         }
       },
     },
-    { ...button('image', '上传图片', ImagePlus, (c) => c), run: ctx.pickImage },
+    {
+      type: 'insert',
+      name: 'image',
+      title: '插入图片',
+      icon: ImagePlus,
+      placeholder: '图片地址，如 https://example.com/a.png',
+      tip: '支持 http(s):// 开头或以 / 开头的地址',
+      insert: (url) => {
+        const src = url.trim()
+        if (!isMediaUrl(src)) return false
+        chain().setImage({ src }).run()
+        return true
+      },
+      upload: ctx.pickImage,
+      uploadText: '上传本地图片',
+    },
+    {
+      type: 'insert',
+      name: 'video',
+      title: '插入视频',
+      icon: Video,
+      placeholder: '视频地址，如 https://example.com/a.mp4',
+      tip: '支持 mp4、webm 等浏览器可直接播放的视频文件地址',
+      insert: (url) => {
+        const src = url.trim()
+        if (!isMediaUrl(src)) return false
+        chain().setVideo({ src }).run()
+        return true
+      },
+    },
     { ...button('file', '上传附件', Paperclip, (c) => c), run: ctx.pickFile },
     {
       type: 'table',

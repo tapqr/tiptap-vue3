@@ -9,9 +9,10 @@ import { ParagraphFormat } from './paragraph-format'
 import { MtvImage } from './image'
 import { FileDropPaste } from './file-drop-paste'
 import { Variable } from './variable'
+import { Video } from './video'
 import { DEFAULT_HEADING_LEVELS } from '../defaults'
 
-export { ParagraphFormat, MtvImage, FileDropPaste, Variable }
+export { ParagraphFormat, MtvImage, FileDropPaste, Variable, Video }
 export type { ParagraphFormatOptions } from './paragraph-format'
 export type { MtvImageAlign } from './image'
 export type { FileDropPasteOptions } from './file-drop-paste'
@@ -39,6 +40,7 @@ export function createExtensions({ placeholder = '', onFiles }: CreateExtensions
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
     ParagraphFormat,
     MtvImage,
+    Video,
     Table.configure({ resizable: true, cellMinWidth: 60 }),
     TableRow,
     TableHeader,

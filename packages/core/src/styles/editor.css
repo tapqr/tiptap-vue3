@@ -11,9 +11,10 @@
   pointer-events: none;
 }
 
-/* 选中的原子节点（图片、变量） */
+/* 选中的原子节点（图片、视频、变量） */
 .mtv-content .ProseMirror-selectednode img,
 .mtv-content img.ProseMirror-selectednode,
+.mtv-content video.ProseMirror-selectednode,
 .mtv-content .mtv-variable.ProseMirror-selectednode {
   outline: 2px solid var(--mtv-color-primary, #409eff);
 }
